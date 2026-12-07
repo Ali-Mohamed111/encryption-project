@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشفير الرسائل والصور</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 30px; color: #222; }
+        .container { max-width: 750px; margin: auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { text-align: center; font-size: 24px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; }
+        textarea, select, input[type="file"] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+        button { width: 100%; padding: 12px; background: #1f6feb; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #1558c0; }
+        .error { background: #ffe5e5; color: #a40000; padding: 12px; border-radius: 6px; margin-top: 15px; }
+        .output-box { margin-top: 25px; border-top: 2px solid #eee; padding-top: 20px; }
+        .line-item { background: #f8f9fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 12px; margin-bottom: 12px; word-break: break-all; white-space: pre-wrap; }
+        .santa-box { text-align: center; margin-top: 20px; padding: 15px; background: #eefaf0; border: 1px solid #b7ebc2; border-radius: 8px; }
+        .santa-box img { max-width: 220px; border-radius: 8px; display: block; margin: 10px auto 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تشفير الرسائل والصور</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="cipher_type">نوع التشفير</label>
+                <select id="cipher_type" name="cipher_type">
+                    <option value="AES">AES (تشفير بمفتاح سري)</option>
+                    <option value="Base64">Base64 (ترميز نصي)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">الرسالة النصية</label>
+                <textarea id="message" name="message" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="image">اختر صورة (اختياري)</label>
+                <input id="image" type="file" name="image" accept="image/*">
+            </div>
+            <button type="submit">تشفير الآن</button>
+        </form>
+
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        {% if result %}
+            <div class="output-box">
+                <div class="line-item"><strong>الرسالة:</strong> {{ result.message }}</div>
+                <div class="line-item"><strong>الشفرة:</strong> {{ result.code }}</div>
+                <div class="line-item"><strong>التشفير:</strong><div>{{ result.encrypted }}</div></div>
+                <div class="santa-box">
+                    <strong>تم التشفير بنجاح</strong>
+                    <img src="{{ result.santa_url }}" alt="بابا نويل لتأكيد التشفير">
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
